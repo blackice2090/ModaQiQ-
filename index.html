@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عرض تفصيلي: تقسيم العمل وفهم المشروع - مدقق</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h1><i class="fas fa-project-diagram"></i> نظام "مدقق" - تقسيم العمل وفهم المشروع</h1>
+            <p class="subtitle">عرض تفصيلي شامل لكل عضو في الفريق</p>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav-menu">
+        <div class="container">
+            <ul>
+                <li><a href="#overview" class="nav-link active">نظرة عامة</a></li>
+                <li><a href="#obaid" class="nav-link">عبيد المطيري</a></li>
+                <li><a href="#amal" class="nav-link">أمل المطيري</a></li>
+                <li><a href="#sadeem" class="nav-link">سديم المطيري</a></li>
+                <li><a href="#workflow" class="nav-link">كيف يعمل النظام</a></li>
+                <li><a href="#summary" class="nav-link">الخلاصة</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            
+            <!-- نظرة عامة -->
+            <section id="overview" class="section">
+                <h2 class="section-title"><i class="fas fa-info-circle"></i> نظرة عامة على المشروع</h2>
+                
+                <div class="card">
+                    <h3>ما هو المشروع؟</h3>
+                    <p>نظام "مدقق" لتحديد الهوية وإعادة التعرف على الأشخاص من الصور باستخدام تقنيات التعلم العميق والرؤية الحاسوبية.</p>
+                </div>
+
+                <div class="card">
+                    <h3>المكونات الرئيسية:</h3>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check-circle"></i> واجهة ويب تفاعلية (Django)</li>
+                        <li><i class="fas fa-check-circle"></i> نماذج التعلم العميق (CLIP + Face Recognition)</li>
+                        <li><i class="fas fa-check-circle"></i> قاعدة بيانات (SQLite + CSV)</li>
+                        <li><i class="fas fa-check-circle"></i> معالجة الصور (OpenCV)</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>التقنيات المستخدمة:</h3>
+                    <div class="tech-grid">
+                        <div class="tech-item">Python</div>
+                        <div class="tech-item">Django</div>
+                        <div class="tech-item">TensorFlow</div>
+                        <div class="tech-item">PyTorch</div>
+                        <div class="tech-item">CLIP</div>
+                        <div class="tech-item">OpenCV</div>
+                        <div class="tech-item">JavaScript</div>
+                        <div class="tech-item">Bootstrap</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- عبيد المطيري -->
+            <section id="obaid" class="section">
+                <h2 class="section-title"><i class="fas fa-user-tie"></i> عبيد المطيري - قائد الفريق (المهام الصعبة)</h2>
+                
+                <div class="member-card leader">
+                    <div class="member-header">
+                        <h3><i class="fas fa-crown"></i> عبيد المطيري</h3>
+                        <span class="role">قائد الفريق - Data Science & AI</span>
+                    </div>
+                    
+                    <div class="tasks">
+                        <h4><i class="fas fa-tasks"></i> المهام المنجزة:</h4>
+                        
+                        <div class="task-item">
+                            <h5><i class="fas fa-brain"></i> 1. تطوير نماذج التعلم العميق</h5>
+                            <div class="task-details">
+                                <p><strong>الملف:</strong> <code>web1/home/deep_learning_models/similaritymodel.py</code></p>
+                                <ul>
+                                    <li>تكامل نموذج CLIP من OpenAI</li>
+                                    <li>دالة <code>loadMymodel()</code>: تحميل النموذج والمعالج</li>
+                                    <li>دالة <code>predict_image()</code>: حساب التشابه بين صورتين</li>
+                                    <li>استخدام Cosine Similarity</li>
+                                </ul>
+                                <div class="code-block">
+                                    <pre><code># يحمل النموذج مرة واحدة عند بدء السيرفر
+model, preprocess = loadMymodel()
+
+# عند طلب المستخدم:
+# 1. يعالج الصورتين
+# 2. يستخرج الميزات (embeddings)
+# 3. يحسب التشابه
+# 4. يرجع النتيجة</code></pre>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task-item">
+                            <h5><i class="fas fa-user-check"></i> 2. نظام التعرف على الوجوه</h5>
+                            <div class="task-details">
+                                <p><strong>الملف:</strong> <code>web1/home/deep_learning_models/face-recognition-models/recognize.py</code></p>
+                                <ul>
+                                    <li>دالة <code>encode_faces()</code>: ترميز جميع الوجوه في قاعدة البيانات</li>
+                                    <li>دالة <code>detect_()</code>: كشف الوجوه والتعرف عليها</li>
+                                    <li>استخدام مكتبة <code>face_recognition</code></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="task-item">
+                            <h5><i class="fas fa-server"></i> 3. هندسة النظام والBackend</h5>
+                            <div class="task-details">
+                                <p><strong>الملف:</strong> <code>web1/home/views.py</code></p>
+                                <ul>
+                                    <li>دالة <code>person_re_identification()</code>: معالجة طلب إعادة التعرف</li>
+                                    <li>دالة <code>person_recognition()</code>: معالجة طلب التعرف على الوجه</li>
+                                    <li>دالة <code>add_person()</code>: إضافة شخص جديد</li>
+                                    <li>دالة <code>recognize_SameOrno()</code>: مقارنة صورتين</li>
+                                    <li>دالة <code>get_person()</code>: جلب معلومات شخص من CSV</li>
+                                    <li>دالة <code>add_person_data()</code>: إضافة/تحديث بيانات في CSV</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="task-item">
+                            <h5><i class="fas fa-cog"></i> 4. إعدادات النظام</h5>
+                            <div class="task-details">
+                                <p><strong>الملف:</strong> <code>web1/person_re_identification/settings.py</code></p>
+                                <ul>
+                                    <li>إعدادات Django</li>
+                                    <li>تحديد مجلدات Templates و Static</li>
+                                    <li>إعداد قاعدة البيانات (SQLite)</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="task-item">
+                            <h5><i class="fas fa-database"></i> 5. معالجة البيانات</h5>
+                            <div class="task-details">
+                                <p><strong>الملف:</strong> <code>contrastive/data.py</code></p>
+                                <ul>
+                                    <li>كلاس <code>ContrastiveDataset</code>: معالجة البيانات للتدريب</li>
+                                    <li>تحميل الصور، معالجة مسبقة، تقسيم البيانات</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="task-item">
+                            <h5><i class="fas fa-graduation-cap"></i> 6. تدريب النماذج</h5>
+                            <div class="task-details">
+                                <p><strong>الملفات:</strong> <code>reid.ipynb</code>, <code>backbone.ipynb</code></p>
+                                <ul>
+                                    <li>تدريب نماذج إعادة التعرف</li>
+                                    <li>استخدام EfficientNet و ResNet</li>
+                                    <li>تطوير Contrastive Learning</li>
+                                    <li>تقييم الأداء</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- أمل المطيري -->
+            <section id="amal" class="section">
+                <h2 class="section-title"><i class="fas fa-user-graduate"></i> أمل المطيري - المهام المتوسطة</h2>
+                
+                <div class="member-card">
+                    <div class="member-header">
+                        <h3><i class="fas fa-laptop-code"></i> أمل المطيري</h3>
+                        <span class="role">طالبة أمن سيبراني - جامعة القصيم</span>
+                    </div>
+                    
+                    <div class="tasks">
+                        <h4><i class="fas fa-tasks"></i> المهام المنجزة:</h4>
+                        
+                        <div class="task-item">
+                            <h5><i class="fas fa-paint-brush"></i> 1. تطوير واجهة الويب (Frontend)</h5>
+                            <div class="task-details">
+                                <p><strong>الملفات:</strong></p>
+                                <ul>
+                                    <li><code>web1/tempalets/person_re_identification.html</code> - صفحة إعادة التعرف</li>
+                                    <li><code>web1/tempalets/person_detection.html</code> - صفحة التعرف على الوجوه</li>
+                                    <li><code>web1/tempalets/add_person.html</code> - صفحة إضافة شخص</li>
+                                    <li><code>web1/tempalets/home.html</code> - الصفحة الرئيسية</li>
+                                </ul>
+                                <p>جميع الصفحات تحتوي على:</p>
+                                <ul>
+                                    <li>تصميم متجاوب باستخدام Bootstrap</li>
+                                    <li>أزرار تفاعلية</li>
+                                    <li>حقول رفع الملفات</li>
+                                    <li>عرض النتائج</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="task-item">
+                            <h5><i class="fas fa-code"></i> 2. JavaScript والتفاعل</h5>
+                            <div class="task-details">
+                                <p><strong>الوظائف المطورة:</strong></p>
+                                <ul>
+                                    <li><code>upload()</code>: عرض خيار رفع الصور</li>
+                                    <li><code>livecam()</code>: تفعيل الكاميرا المباشرة</li>
+                                    <li><code>identify()</code>: إرسال الطلب للسيرفر</li>
+                                    <li><code>handleImageUpload()</code>: عرض الصورة بعد الرفع</li>
+                                    <li><code>captureImageFromCamera()</code>: التقاط صورة من الكاميرا</li>
+                                </ul>
+                                <div class="code-block">
+                                    <pre><code>// إرسال الطلب:
+fetch("{% url 'person_re_identification' %}", {
+    method: 'POST',
+    body: formData
+})
+.then(response => response.json())
+.then(data => {
+    document.getElementById('result').innerHTML = "Result: " + data.result;
+})</code></pre>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task-item">
+                            <h5><i class="fas fa-palette"></i> 3. CSS والتنسيق</h5>
+                            <div class="task-details">
+                                <p><strong>الملفات:</strong> <code>web1/home/static/css/</code></p>
+                                <ul>
+                                    <li>تنسيق الصفحات</li>
+                                    <li>تصميم متجاوب</li>
+                                    <li>ألوان وخطوط</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="task-item">
+                            <h5><i class="fas fa-folder-open"></i> 4. إدارة الملفات</h5>
+                            <div class="task-details">
+                                <p><strong>في:</strong> <code>web1/home/views.py</code></p>
+                                <ul>
+                                    <li>حفظ الصور المرفوعة</li>
+                                    <li>حذف الملفات القديمة</li>
+                                    <li>إدارة مسارات الملفات</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- سديم المطيري -->
+            <section id="sadeem" class="section">
+                <h2 class="section-title"><i class="fas fa-user-graduate"></i> سديم المطيري - المهام السهلة</h2>
+                
+                <div class="member-card">
+                    <div class="member-header">
+                        <h3><i class="fas fa-pencil-alt"></i> سديم المطيري</h3>
+                        <span class="role">طالبة موهوبين</span>
+                    </div>
+                    
+                    <div class="tasks">
+                        <h4><i class="fas fa-tasks"></i> المهام المنجزة:</h4>
+                        
+                        <div class="task-item">
+                            <h5><i class="fas fa-drafting-compass"></i> 1. التصميم والواجهة</h5>
+                            <div class="task-details">
+                                <p><strong>الملف:</strong> <code>web1/tempalets/home.html</code></p>
+                                <ul>
+                                    <li>تصميم الصفحة الرئيسية</li>
+                                    <li>قسم "Our Team"</li>
+                                    <li>توحيد أحجام البطاقات</li>
+                                    <li>تحسين التصميم العام</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="task-item">
+                            <h5><i class="fas fa-file-alt"></i> 2. المحتوى والنصوص</h5>
+                            <div class="task-details">
+                                <p><strong>في جميع ملفات HTML</strong></p>
+                                <ul>
+                                    <li>كتابة النصوص</li>
+                                    <li>إضافة المحتوى</li>
+                                    <li>مراجعة اللغة</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="task-item">
+                            <h5><i class="fas fa-vial"></i> 3. الاختبار والمراجعة</h5>
+                            <div class="task-details">
+                                <ul>
+                                    <li>اختبار الوظائف</li>
+                                    <li>مراجعة الأخطاء</li>
+                                    <li>جمع الملاحظات</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- كيف يعمل النظام -->
+            <section id="workflow" class="section">
+                <h2 class="section-title"><i class="fas fa-cogs"></i> كيف يعمل النظام بالكامل</h2>
+                
+                <div class="workflow-container">
+                    <div class="workflow-item">
+                        <h3><i class="fas fa-user-friends"></i> السيناريو 1: إعادة التعرف على الأشخاص</h3>
+                        <div class="workflow-steps">
+                            <div class="step">
+                                <span class="step-number">1</span>
+                                <p>المستخدم يفتح <code>person_re_identification.html</code></p>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">2</span>
+                                <p>يرفع صورتين</p>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">3</span>
+                                <p>يضغط "Identify"</p>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">4</span>
+                                <p>JavaScript يجمع الصورتين ويرسلهما إلى <code>/person_re_identification/</code></p>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">5</span>
+                                <p>Django يستقبل الطلب في <code>views.person_re_identification()</code></p>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">6</span>
+                                <p>يحفظ الصورتين</p>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">7</span>
+                                <p>يستدعي <code>similaritymodel.predict_image()</code></p>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">8</span>
+                                <p>CLIP يستخرج الميزات ويحسب Cosine Similarity</p>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">9</span>
+                                <p>إذا > 0.87 → "Same Person"</p>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">10</span>
+                                <p>يرسل النتيجة كـ JSON → JavaScript يعرضها</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="workflow-item">
+                        <h3><i class="fas fa-user-check"></i> السيناريو 2: التعرف على الوجه</h3>
+                        <div class="workflow-steps">
+                            <div class="step">
+                                <span class="step-number">1</span>
+                                <p>المستخدم يفتح <code>person_detection.html</code></p>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">2</span>
+                                <p>يرفع صورة واحدة</p>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">3</span>
+                                <p>يضغط "Identify"</p>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">4</span>
+                                <p>Django يستقبل في <code>views.person_recognition()</code></p>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">5</span>
+                                <p>يستدعي <code>recognize.detect_()</code></p>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">6</span>
+                                <p>face_recognition يكتشف الوجه ويقارن مع قاعدة البيانات</p>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">7</span>
+                                <p>إذا وُجد → يستدعي <code>get_person()</code> لقراءة CSV</p>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">8</span>
+                                <p>يرسل النتيجة → JavaScript يعرضها</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="workflow-item">
+                        <h3><i class="fas fa-user-plus"></i> السيناريو 3: إضافة شخص جديد</h3>
+                        <div class="workflow-steps">
+                            <div class="step">
+                                <span class="step-number">1</span>
+                                <p>المستخدم يفتح <code>add_person.html</code></p>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">2</span>
+                                <p>يرفع صورة + يكتب اسم + معلومات</p>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">3</span>
+                                <p>يضغط "Add"</p>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">4</span>
+                                <p>Django يستقبل في <code>views.add_person()</code></p>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">5</span>
+                                <p>يحفظ الصورة في <code>images/imgs/faces/</code></p>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">6</span>
+                                <p>يستدعي <code>add_person_data()</code> لإضافة/تحديث CSV</p>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">7</span>
+                                <p>يستدعي <code>encode_faces()</code> لإعادة ترميز جميع الوجوه</p>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">8</span>
+                                <p>يرسل تأكيد → JavaScript يعرضه</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- هيكل المشروع -->
+            <section class="section">
+                <h2 class="section-title"><i class="fas fa-sitemap"></i> هيكل المشروع</h2>
+                <div class="card">
+                    <div class="code-block">
+                        <pre><code>project/
+├── web1/                          # تطبيق الويب
+│   ├── home/                      # التطبيق الرئيسي
+│   │   ├── views.py              # عبيد: المنطق الرئيسي
+│   │   ├── urls.py               # عبيد: المسارات
+│   │   ├── deep_learning_models/ # عبيد: النماذج
+│   │   │   ├── similaritymodel.py
+│   │   │   └── face-recognition-models/
+│   │   ├── static/               # أمل: CSS/JS
+│   │   └── templates/            # أمل + سديم: HTML
+│   │       ├── home.html
+│   │       ├── person_re_identification.html
+│   │       ├── person_detection.html
+│   │       └── add_person.html
+│   └── person_re_identification/ # عبيد: إعدادات Django
+│       └── settings.py
+├── contrastive/                   # عبيد: تدريب النماذج
+│   ├── data.py
+│   ├── distance.py
+│   └── similarity.py
+├── reid.ipynb                     # عبيد: تدريب النموذج
+└── backbone.ipynb                 # عبيد: استخراج الميزات</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- الخلاصة -->
+            <section id="summary" class="section">
+                <h2 class="section-title"><i class="fas fa-check-circle"></i> الخلاصة</h2>
+                
+                <div class="summary-grid">
+                    <div class="summary-card">
+                        <h3><i class="fas fa-user-tie"></i> عبيد المطيري</h3>
+                        <ul>
+                            <li>نماذج التعلم العميق</li>
+                            <li>Backend Development</li>
+                            <li>تدريب النماذج</li>
+                            <li>هندسة النظام</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="summary-card">
+                        <h3><i class="fas fa-laptop-code"></i> أمل المطيري</h3>
+                        <ul>
+                            <li>واجهة الويب</li>
+                            <li>JavaScript التفاعلي</li>
+                            <li>CSS والتنسيق</li>
+                            <li>إدارة الملفات</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="summary-card">
+                        <h3><i class="fas fa-pencil-alt"></i> سديم المطيري</h3>
+                        <ul>
+                            <li>التصميم والواجهة</li>
+                            <li>المحتوى والنصوص</li>
+                            <li>الاختبار والمراجعة</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card highlight">
+                    <h3><i class="fas fa-lightbulb"></i> النتيجة النهائية</h3>
+                    <p>كل عضو عمل على جزء محدد من المشروع، وكل جزء يعمل مع الآخر لتكوين نظام متكامل يعمل بكفاءة عالية.</p>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 فريق Absher Tuwaiq Hackathon - نظام "مدقق"</p>
+            <p>جميع الحقوق محفوظة</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
+
