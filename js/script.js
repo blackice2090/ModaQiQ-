@@ -5,29 +5,79 @@ document.addEventListener('DOMContentLoaded', function() {
     const navList = document.querySelector('.nav-list');
     
     if (mobileMenuToggle && navList) {
-        mobileMenuToggle.addEventListener('click', function() {
-            this.classList.toggle('active');
-            navList.classList.toggle('active');
-            document.body.style.overflow = navList.classList.contains('active') ? 'hidden' : '';
+        // Create overlay for mobile menu
+        const overlay = document.createElement('div');
+        overlay.className = 'menu-overlay';
+        overlay.style.cssText = `
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 998;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        `;
+        document.body.appendChild(overlay);
+        
+        function openMenu() {
+            mobileMenuToggle.classList.add('active');
+            navList.classList.add('active');
+            overlay.style.display = 'block';
+            setTimeout(() => {
+                overlay.style.opacity = '1';
+            }, 10);
+            document.body.style.overflow = 'hidden';
+            document.body.style.position = 'fixed';
+            document.body.style.width = '100%';
+        }
+        
+        function closeMenu() {
+            mobileMenuToggle.classList.remove('active');
+            overlay.style.opacity = '0';
+            setTimeout(() => {
+                navList.classList.remove('active');
+                overlay.style.display = 'none';
+            }, 300);
+            document.body.style.overflow = '';
+            document.body.style.position = '';
+            document.body.style.width = '';
+        }
+        
+        mobileMenuToggle.addEventListener('click', function(e) {
+            e.stopPropagation();
+            if (navList.classList.contains('active')) {
+                closeMenu();
+            } else {
+                openMenu();
+            }
         });
         
-        // Close menu when clicking outside
-        document.addEventListener('click', function(e) {
-            if (!navList.contains(e.target) && !mobileMenuToggle.contains(e.target)) {
-                mobileMenuToggle.classList.remove('active');
-                navList.classList.remove('active');
-                document.body.style.overflow = '';
-            }
+        overlay.addEventListener('click', closeMenu);
+        
+        // Close menu when clicking on a link
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                if (window.innerWidth <= 768) {
+                    closeMenu();
+                }
+            });
         });
         
         // Close menu on window resize (if resizing to desktop)
         window.addEventListener('resize', function() {
             if (window.innerWidth > 768) {
-                mobileMenuToggle.classList.remove('active');
-                navList.classList.remove('active');
-                document.body.style.overflow = '';
+                closeMenu();
             }
         });
+        
+        // Prevent body scroll when menu is open
+        navList.addEventListener('touchmove', function(e) {
+            e.stopPropagation();
+        }, { passive: false });
     }
     
     // Navigation links
