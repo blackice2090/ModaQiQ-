@@ -40,5 +40,5 @@
 
 ---
 
-© 2024 فريق Absher Tuwaiq Hackathon
+© 2025 فريق Absher Tuwaiq Hackathon
 
