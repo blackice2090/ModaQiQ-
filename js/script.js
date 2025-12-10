@@ -1,11 +1,48 @@
 // Smooth scrolling for navigation links
 document.addEventListener('DOMContentLoaded', function() {
+    // Mobile menu toggle
+    const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
+    const navList = document.querySelector('.nav-list');
+    
+    if (mobileMenuToggle && navList) {
+        mobileMenuToggle.addEventListener('click', function() {
+            this.classList.toggle('active');
+            navList.classList.toggle('active');
+            document.body.style.overflow = navList.classList.contains('active') ? 'hidden' : '';
+        });
+        
+        // Close menu when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!navList.contains(e.target) && !mobileMenuToggle.contains(e.target)) {
+                mobileMenuToggle.classList.remove('active');
+                navList.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+        
+        // Close menu on window resize (if resizing to desktop)
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 768) {
+                mobileMenuToggle.classList.remove('active');
+                navList.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+    }
+    
     // Navigation links
     const navLinks = document.querySelectorAll('.nav-link');
     
     navLinks.forEach(link => {
         link.addEventListener('click', function(e) {
             e.preventDefault();
+            
+            // Close mobile menu if open
+            if (mobileMenuToggle && navList) {
+                mobileMenuToggle.classList.remove('active');
+                navList.classList.remove('active');
+                document.body.style.overflow = '';
+            }
             
             // Remove active class from all links
             navLinks.forEach(l => l.classList.remove('active'));
@@ -18,9 +55,13 @@ document.addEventListener('DOMContentLoaded', function() {
             const targetSection = document.querySelector(targetId);
             
             if (targetSection) {
-                targetSection.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start'
+                // Calculate offset for mobile
+                const offset = window.innerWidth <= 768 ? 80 : 100;
+                const targetPosition = targetSection.offsetTop - offset;
+                
+                window.scrollTo({
+                    top: targetPosition,
+                    behavior: 'smooth'
                 });
             }
         });
@@ -115,60 +156,90 @@ document.addEventListener('DOMContentLoaded', function() {
         observer.observe(el);
     });
     
-    // Print functionality
-    const printBtn = document.createElement('button');
-    printBtn.innerHTML = '<i class="fas fa-print"></i> طباعة';
-    printBtn.style.cssText = `
-        position: fixed;
-        top: 20px;
-        left: 20px;
-        background: var(--secondary-color);
-        color: white;
-        border: none;
-        padding: 10px 20px;
-        border-radius: 5px;
-        cursor: pointer;
-        z-index: 1000;
-        box-shadow: 0 2px 10px rgba(0,0,0,0.2);
-    `;
-    
-    printBtn.addEventListener('click', function() {
-        window.print();
-    });
-    
-    document.body.appendChild(printBtn);
-    
-    // Search functionality (optional)
-    const searchInput = document.createElement('input');
-    searchInput.type = 'text';
-    searchInput.placeholder = 'بحث...';
-    searchInput.style.cssText = `
-        position: fixed;
-        top: 20px;
-        right: 20px;
-        padding: 10px 15px;
-        border: 2px solid var(--border-color);
-        border-radius: 25px;
-        width: 250px;
-        z-index: 1000;
-        font-size: 14px;
-    `;
-    
-    searchInput.addEventListener('input', function(e) {
-        const searchTerm = e.target.value.toLowerCase();
-        const sections = document.querySelectorAll('.section');
+    // Print functionality (desktop only)
+    if (window.innerWidth > 768) {
+        const printBtn = document.createElement('button');
+        printBtn.className = 'print-btn';
+        printBtn.innerHTML = '<i class="fas fa-print"></i> طباعة';
+        printBtn.style.cssText = `
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            z-index: 999;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            font-size: 14px;
+            -webkit-tap-highlight-color: transparent;
+        `;
         
-        sections.forEach(section => {
-            const text = section.textContent.toLowerCase();
-            if (text.includes(searchTerm) || searchTerm === '') {
-                section.style.display = 'block';
-            } else {
-                section.style.display = 'none';
-            }
+        printBtn.addEventListener('click', function() {
+            window.print();
         });
-    });
+        
+        document.body.appendChild(printBtn);
+    }
     
-    document.body.appendChild(searchInput);
+    // Search functionality (desktop only)
+    if (window.innerWidth > 768) {
+        const searchInput = document.createElement('input');
+        searchInput.className = 'search-input';
+        searchInput.type = 'text';
+        searchInput.placeholder = 'بحث...';
+        searchInput.style.cssText = `
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 10px 15px;
+            border: 2px solid var(--border-color);
+            border-radius: 25px;
+            width: 250px;
+            z-index: 999;
+            font-size: 14px;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+        `;
+        
+        searchInput.addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const sections = document.querySelectorAll('.section');
+            
+            sections.forEach(section => {
+                const text = section.textContent.toLowerCase();
+                if (text.includes(searchTerm) || searchTerm === '') {
+                    section.style.display = 'block';
+                } else {
+                    section.style.display = 'none';
+                }
+            });
+        });
+        
+        document.body.appendChild(searchInput);
+    }
+    
+    // Prevent iOS bounce scrolling
+    document.addEventListener('touchmove', function(e) {
+        if (e.target.closest('.nav-list')) {
+            return;
+        }
+    }, { passive: true });
+    
+    // Fix iOS viewport height issue
+    function setViewportHeight() {
+        const vh = window.innerHeight * 0.01;
+        document.documentElement.style.setProperty('--vh', `${vh}px`);
+    }
+    
+    setViewportHeight();
+    window.addEventListener('resize', setViewportHeight);
+    window.addEventListener('orientationchange', function() {
+        setTimeout(setViewportHeight, 100);
+    });
     
     console.log('✅ صفحة التوثيق جاهزة!');
 });
